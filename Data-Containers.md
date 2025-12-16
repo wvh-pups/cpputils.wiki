@@ -4,7 +4,7 @@ The c++utils provides some data containers. They were designed for interoperabil
 
 A vector class, a resizable storage unit on the heap, which automatically expands as you add more elements to it.
 
-### Usage / Examples:
+### Usage / Examples
 
 ```cpp
     utl::vector<int> integers;
@@ -52,7 +52,7 @@ A vector class, a resizable storage unit on the heap, which automatically expand
 
 **^** Manual iterating through the vector. Uses pointers, so the range-loop based iteration is recommended.
 
-### Methods:
+### Methods
 
 - **`void reserve(unsigned int size)`**
 

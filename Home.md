@@ -3,6 +3,8 @@
 All of contents of this library is always in the `utl` namespace.
 All of the header files are in the `utils` directory in `include` directory.
 
+This page is going to be much more well-maintained than the rest of the wiki, so if you are just looking for information about what classes does this library have, use this page. The detailed description is still useful, as it provides examples and all the information about methods.
+
 Basic elements:
 
 - `utl::vector`, almost the same exact thing as `std::vector`, available in `utils/vector.hpp`

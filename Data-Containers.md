@@ -89,3 +89,75 @@ The same as `get()` method, gets the element at that index.
 - **`const T* ptr() const` & `const T* data() const`**
 
 Returns an unmutable pointer that points to the data / memory block.
+
+## `utl::string`
+
+A string, terminated by the null character. Has the same size as a pointer, due to the class storing only a char*.
+
+### Usage / Examples
+
+```cpp
+    utl::string myString = "Hello, World!";
+
+    std::cout << myString << std::endl;
+```
+
+**^** Using some dirty STL streams to print the string.
+
+```cpp
+    utl::string myString = "Hello, World!";
+
+    const char* cStr = myString.c_str(); // getting const char*
+    int cStrLength = strlen(cStr); // you can also use utl::ustrlen provided by the string.hpp
+```
+
+**^** Getting a pointer to the data, owned by the class.
+
+```cpp
+    utl::string formattedString = utl::string::strfmt("I have %d years of experience in C++", (int)NULL);
+
+    std::cout << formattedString << std::endl; // prints out I have 0 years of experience C++
+```
+
+**^** Formatting string using the `sprintf` function on the backend.
+
+```cpp
+    utl::string formattedString = utl::string::strfmt("%s moment", "Unfunny") + " + concatenated string!";
+```
+
+**^** String concatenation, can accept basic string literals as a new `utl::string` object is constructed from it.
+
+```cpp
+    utl::string iterationString = "Noo i am going to be split into 46 characters!";
+
+    for (const char& character : iterationString)
+    {
+        std::cout << character << std::endl;
+    }
+```
+
+**^** Iterating through the string.
+
+### Methods
+
+- `unsigned int length() const` & `unsigned int size() const`
+
+Returns the length of the string, by calling the `utl::ustrlen` function on itself.
+
+- `const char* c_str() const`
+
+Returns a pointer to the data owned by the class.
+
+### Static methods / functions
+
+- `unsigned int utl::ustrlen(const char* str)`
+
+Returns the length of the string (should be null-terminated).
+
+- `char* utl::strfmt(const char* str, Args... args)`
+
+Formats a string by using the `sprintf` function, the resulting string should be freed by the caller.
+
+- `utl::string utl::string::strfmt(const utl::string& str, Args... args)`
+
+Formats a string by using the `sprintf` function, and returns an automatically managed class instance of that string.
